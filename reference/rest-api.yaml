@@ -1297,7 +1297,7 @@ paths:
                       description: Credit card fees associated with the payment
                     transactionFees:
                       type: number
-                      description: Transaction or product fees associated with the payment (do not include credit card fees)
+                      description: Transaction fees associated with the payment. Do not include credit card fees or product fees — ROLLER calculates and records product fees itself.
                 discounts:
                   type: array
                   items:
@@ -2126,6 +2126,34 @@ paths:
       operationId: get-booking-detail
       tags:
         - Booking Information
+    parameters:
+      - $ref: '#/components/parameters/uniqueId'
+  '/bookings/{uniqueId}/payment-lock':
+    put:
+      summary: Update booking payment lock
+      description: 'Locks or unlocks a booking so no further payments can be taken in POS. Refunds are not blocked.'
+      operationId: update-booking-payment-lock
+      x-stoplight:
+        id: 9rk2m4xvphl3t
+      tags:
+        - Booking Management
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - isPaymentLocked
+              properties:
+                isPaymentLocked:
+                  type: boolean
+                  description: 'When `true` the booking is locked and no further payments can be taken in POS. When `false` the booking is unlocked.'
+                  example: true
+      responses:
+        '200':
+          description: Success
+        '404':
+          description: Booking not found
     parameters:
       - $ref: '#/components/parameters/uniqueId'
   '/bookings/{uniqueId}/cancel':
@@ -3113,6 +3141,53 @@ paths:
                           type: string
                         taxPercent:
                           type: string
+                  productFees:
+                    type: array
+                    description: 'Product fee rules configured on the venue. Null when the venue does not charge fees. Join a booking''s `productFees[].productFeeId` to `id` here.'
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          description: Identifier of the product fee rule
+                          example: 42
+                        name:
+                          type: string
+                          description: Name of the product fee rule
+                          example: Booking fee
+                        description:
+                          type: string
+                          description: Description of the product fee rule
+                          example: Applied to online bookings
+                        amount:
+                          type:
+                            - number
+                            - 'null'
+                          description: Flat fee in the venue's currency. Null for percentage rules.
+                          example: 1.5
+                        percent:
+                          type:
+                            - number
+                            - 'null'
+                          description: Percentage of the item's post-discount cost as a whole number, e.g. 15 for 15%. Null for flat rules.
+                          example: 15
+                        calculationMethod:
+                          type:
+                            - string
+                            - 'null'
+                          enum:
+                            - PerLineItem
+                            - PerQuantity
+                          description: 'How a flat fee is charged: `PerLineItem` (once per product line) or `PerQuantity` (multiplied by quantity). Null for percentage rules.'
+                          example: PerLineItem
+                        productIds:
+                          type: array
+                          description: The parent products that trigger this fee, including those reached through a reporting category. Every variation of a listed product triggers it.
+                          items:
+                            type: integer
+                          example:
+                            - 153444
+                            - 153445
                   venueGroups:
                     type: array
                     description: List of venue groups (i.e. tags) defined within HQ venues that group together controlled venues

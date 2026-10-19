@@ -19,6 +19,19 @@ Each entry notes the affected API (Reporting API or REST API) and links to the r
 >
 >To get a preview of the schema for upcoming changes, use the sidebar on the left to select the next release (if available).
 
+## 2026-10
+
+### Added
+
+- [**Update booking payment lock**](https://docs.roller.app/docs/api/rest/operations/update-booking-payment-lock) endpoint (`PUT /bookings/{uniqueId}/payment-lock`) to lock or unlock a booking so no further payments can be taken in POS. Refunds are not blocked (REST API).
+- `productFees` property on [**Get venue detail**](https://docs.roller.app/docs/api/rest/operations/get-venue-detail), listing the product fee rules configured on the venue (`id`, `name`, `description`, `amount`, `percent`, `calculationMethod`, `productIds`). Returned when the venue charges fees (REST API).
+
+### Changed
+
+- Clarified that `transactionFees` on [**Get booking costs**](https://docs.roller.app/docs/api/rest/operations/get-booking-costs) should not include product fees — ROLLER calculates and records product fees itself (REST API).
+
+---
+
 ## 2026-09
 
 ### Added
