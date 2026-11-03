@@ -19,6 +19,16 @@ Each entry notes the affected API (Reporting API or REST API) and links to the r
 >
 >To get a preview of the schema for upcoming changes, use the sidebar on the left to select the next release (if available).
 
+## 2026-11
+
+### Added
+
+- `resourceGuestCounts` property on each item of [**Create a booking**](https://docs.roller.app/docs/api/rest/operations/create-a-booking), setting the number of guests on each resource for products that split guests evenly across resources (e.g. bowling lanes). Requires ROLLER to first enable a setting for your venue (REST API).
+- `entitlementAllocations` property on [**Get booking costs**](https://docs.roller.app/docs/api/rest/operations/get-booking-costs), listing the units covered at no cost by the membership entitlements of the membership codes in the request (REST API).
+- `recognisedServiceCharge`, `deferredServiceCharge`, `recognisedServiceChargeTax`, `deferredServiceChargeTax`, and `serviceChargeRuleId` properties on [**Get revenue entries**](https://docs.roller.app/docs/api/reporting/operations/get-revenue-entries), exposing the service charge and its tax for each entry and the rule that charged it (Reporting API).
+
+---
+
 ## 2026-10
 
 ### Added

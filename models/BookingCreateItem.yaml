@@ -76,3 +76,11 @@ properties:
           type: integer
           description: The number of this option to include - one inclusion item is created per unit of quantity
           example: 2
+  resourceGuestCounts:
+    type: array
+    description: "For products that split guests evenly across resources (e.g. bowling lanes), the number of guests on each resource. The count of entries is the number of resources used and the total must equal the item's guest count. The guest counts must be split evenly, e.g. 14 guests across 2 resources must be `[7, 7]`; an uneven split is rejected.\r\n\r\n- This requires ROLLER first enables a meta setting for your platform to use."
+    items:
+      type: integer
+    example:
+      - 7
+      - 7
