@@ -23,6 +23,7 @@ Each entry notes the affected API (Reporting API or REST API) and links to the r
 
 ### Changed
 
+- [**Update staff**](https://docs.roller.app/docs/api/rest/operations/update-staff) clarifies `posPin` handling: omit the field or send `null` to keep the staff member's existing PIN, or send an empty string to remove it (REST API).
 - [**Redeem tickets**](https://docs.roller.app/docs/api/rest/operations/redeem-tickets) no longer returns the `Duplicate custom ticket IDs found` error when a `customTicketId` matches more than one ticket. The earliest-created matching ticket that passes the redemption checks is redeemed instead. If none of the matching tickets can be redeemed, the `409` response returns the reason a ticket failed, such as `Ticket usage exhausted` (REST API).
 
 ### Fixed
