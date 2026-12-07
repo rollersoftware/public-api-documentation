@@ -19,6 +19,14 @@ Each entry notes the affected API (Reporting API or REST API) and links to the r
 >
 >To get a preview of the schema for upcoming changes, use the sidebar on the left to select the next release (if available).
 
+## 2026-12
+
+### Added
+
+- [**Booking Draft Webhook**](booking-draft-webhook.md) — a new webhook that notifies you when an online checkout's capacity reservation expires before a booking is completed, including the draft booking's items and amount owing (REST API).
+
+---
+
 ## 2026-11
 
 ### Changed
