@@ -283,6 +283,7 @@
         "get-booking-signed-waivers": "get-booking-signed-waivers",
         "get-revenue-entries": "get-revenue-entries",
         "bulk-data-export-request": "bulk-data-export-request",
+        "bulk-revenue-export-request": "bulk-revenue-export-request",
         "get-guest-segments": "get-guest-segments"
       }
     },
@@ -353,6 +354,12 @@
           "title": "BulkDataExportCompleted",
           "uri": "/models/BulkDataExportCompleted.yaml",
           "slug": "bulk-data-export-completed"
+        },
+        {
+          "type": "item",
+          "title": "BookingDraftDetail",
+          "uri": "/models/BookingDraftDetail.yaml",
+          "slug": "booking-draft-detail"
         }
       ]
     },
@@ -365,6 +372,12 @@
           "title": "Booking Webhook",
           "uri": "/docs/booking-webhook.md",
           "slug": "booking-webhook"
+        },
+        {
+          "type": "item",
+          "title": "Booking Draft Webhook",
+          "uri": "/docs/booking-draft-webhook.md",
+          "slug": "booking-draft-webhook"
         },
         {
           "type": "item",
