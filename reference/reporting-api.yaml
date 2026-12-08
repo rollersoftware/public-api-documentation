@@ -707,6 +707,28 @@ paths:
                     type: number
                     description: The accounts receivable generated or removed for this entry
                     example: 0
+                  recognisedServiceCharge:
+                    type: number
+                    description: The recognised service charge generated or removed for this entry. Service charge is not part of revenue
+                    example: 1.5
+                  deferredServiceCharge:
+                    type: number
+                    description: The deferred service charge generated or removed for this entry
+                    example: 0
+                  recognisedServiceChargeTax:
+                    type: number
+                    description: The tax on the recognised service charge for this entry
+                    example: 0.15
+                  deferredServiceChargeTax:
+                    type: number
+                    description: The tax on the deferred service charge for this entry
+                    example: 0
+                  serviceChargeRuleId:
+                    type:
+                      - string
+                      - 'null'
+                    description: Unique identifier of the service charge rule that charged the item in this entry (if any)
+                    example: '48221'
                   deferredRevenue:
                     type: number
                     description: The deferred revenue generated or removed for this entry

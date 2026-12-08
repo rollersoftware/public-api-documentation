@@ -1248,6 +1248,52 @@ paths:
                       type: string
                       description: Error message/s for gift card/s redeemed
                       example: Could not find giftcard for number 8839920172
+                  entitlementAllocations:
+                    type: array
+                    description: Units covered at no cost by the membership entitlements of the membership codes in the request
+                    items:
+                      type: object
+                      properties:
+                        itemUniqueId:
+                          type: string
+                          format: uuid
+                          description: The uniqueId of the request line the entitlement covers. Lines sent without a uniqueId are given one, so match those on productId, bookingDate and sessionStart instead
+                          example: c7585bf9-cdbe-433a-8ab9-a4260d9ebbca
+                        productId:
+                          type: integer
+                          description: Product variation of the covered line
+                          example: 153444
+                        bookingDate:
+                          type: string
+                          format: date
+                          description: Booking date of the covered line
+                          example: '2020-07-29'
+                        sessionStart:
+                          type:
+                            - integer
+                            - 'null'
+                          description: Session start of the covered line, in minutes from midnight
+                          example: 690
+                        coveredQuantity:
+                          type: integer
+                          description: Number of units of the line covered at no cost by this entitlement
+                          example: 2
+                        membershipEntitlementId:
+                          type: integer
+                          description: The membership entitlement that covers the units
+                          example: 8821
+                        membershipId:
+                          type: integer
+                          description: The membership whose entitlement covers the units
+                          example: 44192
+                        membershipCode:
+                          type: string
+                          description: The membership code from the request that the entitlement was redeemed with
+                          example: MEM-8842-0012
+                        name:
+                          type: string
+                          description: Display name of the entitlement
+                          example: Free weekday entry
         '409':
           description: Invalid Booking
           content:

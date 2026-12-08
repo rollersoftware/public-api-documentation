@@ -19,6 +19,7 @@ Each entry notes the affected API (Reporting API or REST API) and links to the r
 >
 >To get a preview of the schema for upcoming changes, use the sidebar on the left to select the next release (if available).
 
+
 ## 2026-12
 
 ### Added
@@ -32,7 +33,10 @@ Each entry notes the affected API (Reporting API or REST API) and links to the r
 ### Changed
 
 - [**Redeem tickets**](https://docs.roller.app/docs/api/rest/operations/redeem-tickets) no longer returns the `Duplicate custom ticket IDs found` error when a `customTicketId` matches more than one ticket. The earliest-created matching ticket that passes the redemption checks is redeemed instead. If none of the matching tickets can be redeemed, the `409` response returns the reason a ticket failed, such as `Ticket usage exhausted` (REST API).
-
+- `resourceGuestCounts` property on each item of [**Create a booking**](https://docs.roller.app/docs/api/rest/operations/create-a-booking), setting the number of guests on each resource for products that split guests evenly across resources (e.g. bowling lanes). Requires ROLLER to first enable a setting for your venue (REST API).
+- `entitlementAllocations` property on [**Get booking costs**](https://docs.roller.app/docs/api/rest/operations/get-booking-costs), listing the units covered at no cost by the membership entitlements of the membership codes in the request (REST API).
+- `recognisedServiceCharge`, `deferredServiceCharge`, `recognisedServiceChargeTax`, `deferredServiceChargeTax`, and `serviceChargeRuleId` properties on [**Get revenue entries**](https://docs.roller.app/docs/api/reporting/operations/get-revenue-entries), exposing the service charge and its tax for each entry and the rule that charged it (Reporting API).
+ 
 ### Fixed
 
 - Issue where [**Get booking detail**](https://docs.roller.app/docs/api/rest/operations/get-booking-detail) returned `GroupMembership` as the ticket `membershipStatus` for group memberships. Each ticket now returns its group membership's status, along with its `membershipPauseDate`, `membershipResumeDate`, and `membershipCancellationDate` (REST API).
