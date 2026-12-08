@@ -125,7 +125,8 @@
         "send-invitation": "send-invitation",
         "lock-staff": "lock-staff",
         "unlock-staff": "unlock-staff",
-        "get-segments": "get-segments"
+        "get-segments": "get-segments",
+        "update-booking-payment-lock": "update-booking-payment-lock"
       }
     },
     {
@@ -353,6 +354,12 @@
           "title": "BulkDataExportCompleted",
           "uri": "/models/BulkDataExportCompleted.yaml",
           "slug": "bulk-data-export-completed"
+        },
+        {
+          "type": "item",
+          "title": "BookingDraftDetail",
+          "uri": "/models/BookingDraftDetail.yaml",
+          "slug": "booking-draft-detail"
         }
       ]
     },
@@ -365,6 +372,12 @@
           "title": "Booking Webhook",
           "uri": "/docs/booking-webhook.md",
           "slug": "booking-webhook"
+        },
+        {
+          "type": "item",
+          "title": "Booking Draft Webhook",
+          "uri": "/docs/booking-draft-webhook.md",
+          "slug": "booking-draft-webhook"
         },
         {
           "type": "item",
