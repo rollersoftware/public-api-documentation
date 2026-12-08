@@ -125,7 +125,8 @@
         "send-invitation": "send-invitation",
         "lock-staff": "lock-staff",
         "unlock-staff": "unlock-staff",
-        "get-segments": "get-segments"
+        "get-segments": "get-segments",
+        "update-booking-payment-lock": "update-booking-payment-lock"
       }
     },
     {
