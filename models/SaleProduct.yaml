@@ -79,6 +79,18 @@ properties:
       calculationMethod:
         type: string
         description: How the product fee is calculated
+      calendarId:
+        type:
+          - integer
+          - 'null'
+        description: 'Identifier of the calendar that scopes when the fee applies, when the rule is limited to one. `null` when the fee is not restricted to a calendar.'
+      daysOfWeek:
+        type:
+          - array
+          - 'null'
+        description: 'The days of the week the fee applies on, when the rule is limited to specific days. `null` when the fee is not restricted to specific days.'
+        items:
+          type: integer
   groupSize:
     type: integer
     description: "Group size is a multiple applied to the quantity purchased. \r\n- eg: Purchasing a single $300 product configured with a group size of 15, will still cost $300 but will reserve 15 resource capacity and generate 15 separate tickets"
