@@ -54,7 +54,7 @@ properties:
     type:
       - object
       - 'null'
-    description: "<!-- theme: warning -->\r\n>This feature is currently being reviewed, please reach out to ROLLER support to request access.\r\n\r\nThe product fee rule configured against this variation, so a checkout can preview the fee itself. Returned when a product fee rule applies to the variation, otherwise `null`. Only one of `amount` or `percent` is set."
+    description: "<!-- theme: warning -->\r\n>Product fee calendar and day restrictions (`calendarId` and `daysOfWeek`) are currently being reviewed, please reach out to ROLLER support to request access.\r\n\r\nThe product fee rule configured against this variation, so a checkout can preview the fee itself. Returned when a product fee rule applies to the variation, otherwise `null`. Only one of `amount` or `percent` is set."
     properties:
       name:
         type: string
