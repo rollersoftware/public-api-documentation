@@ -1709,6 +1709,33 @@ paths:
       operationId: publish-draft-booking-no-payment
       tags:
         - Booking Management
+  /companies:
+    post:
+      summary: Create company
+      description: 'Creates a venue company profile for the caller''s venue. The body has no venue id. `companyName` and `phone` are required. When `primaryContactId` is set, that existing guest is linked as the primary and billing contact. A guest outside the venue group is rejected before the company is created. There is no email field. Contact details are managed via guest endpoints.'
+      tags:
+        - Company
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: ../models/CompanyCreate.yaml
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: ../models/Company.yaml
+        '400':
+          description: Bad Request - companyName or phone is missing or invalid
+        '403':
+          description: Forbidden - Primary contact guest is not in this venue's venue group
+        '404':
+          description: Not Found - Primary contact guest does not exist
+        '409':
+          description: Conflict - The company could not be created, or the company was created but the primary contact could not be linked
+      operationId: create-company
   '/companies/{companyId}':
     get:
       summary: Get company detail
