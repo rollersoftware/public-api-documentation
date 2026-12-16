@@ -1,7 +1,7 @@
 title: CompanyCreate
 type: object
 x-internal: false
-description: Request body for creating a venue company profile. Optionally links an existing guest as the primary contact; contact details are managed via guest endpoints.
+description: Request body for creating a venue company profile. There is no email field. An optional guest id links that guest as the primary and billing contact when the guest is in the venue group. Contact details are managed via guest endpoints.
 required:
   - companyName
   - phone
@@ -21,7 +21,7 @@ properties:
       - integer
       - 'null'
     example: 32444
-    description: 'Guest ID to link as the primary company contact. `null` leaves the company with no contact.'
+    description: 'Guest ID to link as the primary and billing contact. The guest must belong to the venue group. `null` leaves the company with no contact.'
   fax:
     type:
       - string
