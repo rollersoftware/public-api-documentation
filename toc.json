@@ -85,8 +85,10 @@
         "get-booking-costs": "get-booking-costs",
         "create-draft-booking": "create-draft-booking",
         "publish-draft-booking-no-payment": "publish-draft-booking-no-payment",
+        "create-company": "create-company",
         "get-company-detail": "get-company-detail",
         "update-company-detail": "update-company-detail",
+        "get-company-contacts": "get-company-contacts",
         "link-company-contact": "link-company-contact",
         "create-discount": "create-discount",
         "get-discount": "get-discount",
@@ -361,6 +363,12 @@
           "title": "BookingDraftDetail",
           "uri": "/models/BookingDraftDetail.yaml",
           "slug": "booking-draft-detail"
+        },
+        {
+          "type": "item",
+          "title": "WebhookCompany",
+          "uri": "/models/WebhookCompany.yaml",
+          "slug": "webhook-company"
         }
       ]
     },
@@ -409,6 +417,12 @@
           "title": "Payment Link Webhook",
           "uri": "/docs/payment-link-webhook.md",
           "slug": "payment-link-webhook"
+        },
+        {
+          "type": "item",
+          "title": "Company Webhook",
+          "uri": "/docs/company-webhook.md",
+          "slug": "company-webhook"
         }
       ]
     },

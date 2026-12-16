@@ -1709,6 +1709,33 @@ paths:
       operationId: publish-draft-booking-no-payment
       tags:
         - Booking Management
+  /companies:
+    post:
+      summary: Create company
+      description: 'Creates a venue company profile for the caller''s venue. The body has no venue id. `companyName` and `phone` are required. When `primaryContactId` is set, that existing guest is linked as the primary and billing contact. A guest outside the venue group is rejected before the company is created. There is no email field. Contact details are managed via guest endpoints.'
+      tags:
+        - Company
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: ../models/CompanyCreate.yaml
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: ../models/Company.yaml
+        '400':
+          description: Bad Request - companyName or phone is missing or invalid
+        '403':
+          description: Forbidden - Primary contact guest is not in this venue's venue group
+        '404':
+          description: Not Found - Primary contact guest does not exist
+        '409':
+          description: Conflict - The company could not be created, or the company was created but the primary contact could not be linked
+      operationId: create-company
   '/companies/{companyId}':
     get:
       summary: Get company detail
@@ -1747,15 +1774,46 @@ paths:
       operationId: update-company-detail
     parameters:
       - $ref: '#/components/parameters/companyId'
-  '/companies/{companyId}/contacts/{guestId}':
-    put:
-      summary: Link company contact
-      description: 'Links an existing guest to a venue company as a contact. Returns `201 Created` when the guest is newly linked, or `200 OK` when the guest is already a contact of the company.'
+  '/companies/{companyId}/contacts':
+    get:
+      summary: Get company contacts
+      description: Returns the active contacts linked to a venue company, ordered by guest ID. Each contact references a guest; resolve the person with the Get guest detail endpoint.
       tags:
         - Company
       responses:
         '200':
-          description: OK - Guest was already a contact of the company
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    guestId:
+                      type: integer
+                      description: Guest ID of the contact. Resolve the person with `GET /guests/{guestId}`.
+                      example: 83920
+                    isPrimaryContact:
+                      type: boolean
+                      description: True when this guest is the company's primary contact.
+                    isBillingContact:
+                      type: boolean
+                      description: True when this guest is the company's billing contact.
+        '404':
+          description: Not Found - Company does not exist
+      operationId: get-company-contacts
+    parameters:
+      - $ref: '#/components/parameters/companyId'
+  '/companies/{companyId}/contacts/{guestId}':
+    put:
+      summary: Link company contact
+      description: 'Links an existing guest to a venue company. There is no request body. The first active contact is primary and billing. A later contact is primary only when no active contact is already primary, and billing only when no active contact is already billing. An active link returns the stored flags and does not insert another row. A soft-deleted link is activated again. A guest at another venue in the same venue group can be linked. A guest outside that group is rejected and no row is written.'
+      tags:
+        - Company
+      responses:
+        '200':
+          description: OK - Guest was already an active contact of the company
           content:
             application/json:
               schema:
@@ -1776,7 +1834,7 @@ paths:
                     type: boolean
                     description: Whether this guest is the company's billing contact.
         '201':
-          description: Created - Guest was newly linked as a contact
+          description: Created - Guest was newly linked, or a soft-deleted link was activated again
           content:
             application/json:
               schema:
@@ -1797,7 +1855,7 @@ paths:
                     type: boolean
                     description: Whether this guest is the company's billing contact.
         '403':
-          description: Forbidden - Guest does not belong to this venue
+          description: Forbidden - Guest is outside the company's venue group
         '404':
           description: Not Found - Company or guest does not exist
       operationId: link-company-contact
