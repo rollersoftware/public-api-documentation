@@ -24,6 +24,7 @@ Each entry notes the affected API (Reporting API or REST API) and links to the r
 
 ### Added
 
+- [**Get company contacts**](https://docs.roller.app/docs/api/rest/operations/get-company-contacts) endpoint (`GET /companies/{companyId}/contacts`) returning the active contacts linked to a company, each with its guest ID and whether the guest is the primary or billing contact (REST API).
 - [**Booking Draft Webhook**](booking-draft-webhook.md) — a new webhook that notifies you when an online checkout's capacity reservation expires before a booking is completed, including the draft booking's items and amount owing (REST API).
 - `calendarId` and `daysOfWeek` properties on `productFee` for each variation returned by [**Get product detail**](https://docs.roller.app/docs/api/rest/operations/get-product-detail), identifying the calendar and days of the week the product fee rule applies on (REST API).
 
