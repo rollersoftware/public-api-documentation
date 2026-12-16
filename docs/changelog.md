@@ -24,6 +24,7 @@ Each entry notes the affected API (Reporting API or REST API) and links to the r
 
 ### Added
 
+- [**Company Webhook**](company-webhook.md) — a new webhook that notifies you when a venue company is created or its details or contacts change, including the company profile, its linked contacts, and postal address (REST API).
 - [**Booking Draft Webhook**](booking-draft-webhook.md) — a new webhook that notifies you when an online checkout's capacity reservation expires before a booking is completed, including the draft booking's items and amount owing (REST API).
 - `calendarId` and `daysOfWeek` properties on `productFee` for each variation returned by [**Get product detail**](https://docs.roller.app/docs/api/rest/operations/get-product-detail), identifying the calendar and days of the week the product fee rule applies on (REST API).
 

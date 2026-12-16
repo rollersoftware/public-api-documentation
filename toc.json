@@ -360,6 +360,12 @@
           "title": "BookingDraftDetail",
           "uri": "/models/BookingDraftDetail.yaml",
           "slug": "booking-draft-detail"
+        },
+        {
+          "type": "item",
+          "title": "WebhookCompany",
+          "uri": "/models/WebhookCompany.yaml",
+          "slug": "webhook-company"
         }
       ]
     },
@@ -408,6 +414,12 @@
           "title": "Payment Link Webhook",
           "uri": "/docs/payment-link-webhook.md",
           "slug": "payment-link-webhook"
+        },
+        {
+          "type": "item",
+          "title": "Company Webhook",
+          "uri": "/docs/company-webhook.md",
+          "slug": "company-webhook"
         }
       ]
     },
