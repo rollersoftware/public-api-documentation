@@ -1805,6 +1805,63 @@ paths:
       operationId: get-company-contacts
     parameters:
       - $ref: '#/components/parameters/companyId'
+  '/companies/{companyId}/contacts/{guestId}':
+    put:
+      summary: Link company contact
+      description: 'Links an existing guest to a venue company. There is no request body. The first active contact is primary and billing. A later contact is primary only when no active contact is already primary, and billing only when no active contact is already billing. An active link returns the stored flags and does not insert another row. A soft-deleted link is activated again. A guest at another venue in the same venue group can be linked. A guest outside that group is rejected and no row is written.'
+      tags:
+        - Company
+      responses:
+        '200':
+          description: OK - Guest was already an active contact of the company
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  companyId:
+                    type: integer
+                    example: 4821
+                    description: The venue-scoped company identifier.
+                  guestId:
+                    type: integer
+                    example: 32444
+                    description: 'Guest ID of the linked contact. Resolve contact details via [**Get guest detail**](https://docs.roller.app/docs/api/rest/operations/get-guest-detail).'
+                  isPrimaryContact:
+                    type: boolean
+                    description: Whether this guest is the company's primary contact.
+                  isBillingContact:
+                    type: boolean
+                    description: Whether this guest is the company's billing contact.
+        '201':
+          description: Created - Guest was newly linked, or a soft-deleted link was activated again
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  companyId:
+                    type: integer
+                    example: 4821
+                    description: The venue-scoped company identifier.
+                  guestId:
+                    type: integer
+                    example: 32444
+                    description: 'Guest ID of the linked contact. Resolve contact details via [**Get guest detail**](https://docs.roller.app/docs/api/rest/operations/get-guest-detail).'
+                  isPrimaryContact:
+                    type: boolean
+                    description: Whether this guest is the company's primary contact.
+                  isBillingContact:
+                    type: boolean
+                    description: Whether this guest is the company's billing contact.
+        '403':
+          description: Forbidden - Guest is outside the company's venue group
+        '404':
+          description: Not Found - Company or guest does not exist
+      operationId: link-company-contact
+    parameters:
+      - $ref: '#/components/parameters/companyId'
+      - $ref: '#/components/parameters/guestId'
   /discounts:
     post:
       summary: Create discount

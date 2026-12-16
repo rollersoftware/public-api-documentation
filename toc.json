@@ -89,6 +89,7 @@
         "get-company-detail": "get-company-detail",
         "update-company-detail": "update-company-detail",
         "get-company-contacts": "get-company-contacts",
+        "link-company-contact": "link-company-contact",
         "create-discount": "create-discount",
         "get-discount": "get-discount",
         "update-discount": "update-discount",
