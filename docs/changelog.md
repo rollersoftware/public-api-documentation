@@ -24,6 +24,7 @@ Each entry notes the affected API (Reporting API or REST API) and links to the r
 
 ### Added
 
+- [**Company Webhook**](company-webhook.md) notifies you when a venue company is created or updated, or when a contact is linked, unlinked, or has primary or billing changed. The body has the company id, tax id, and active contacts. It does not include a venue id (REST API).
 - [**Create company**](https://docs.roller.app/docs/api/rest/operations/create-company) endpoint (`POST /companies`) to create a venue company profile. `companyName` and `phone` are required. An optional `primaryContactId` links an existing guest in the same venue group as the primary and billing contact (REST API).
 - [**Get company contacts**](https://docs.roller.app/docs/api/rest/operations/get-company-contacts) endpoint (`GET /companies/{companyId}/contacts`) returning the active contacts linked to a company, each with its guest ID and whether the guest is the primary or billing contact (REST API).
 - [**Booking Draft Webhook**](booking-draft-webhook.md) — a new webhook that notifies you when an online checkout's capacity reservation expires before a booking is completed, including the draft booking's items and amount owing (REST API).
