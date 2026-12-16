@@ -87,6 +87,7 @@
         "publish-draft-booking-no-payment": "publish-draft-booking-no-payment",
         "get-company-detail": "get-company-detail",
         "update-company-detail": "update-company-detail",
+        "get-company-contacts": "get-company-contacts",
         "create-discount": "create-discount",
         "get-discount": "get-discount",
         "update-discount": "update-discount",

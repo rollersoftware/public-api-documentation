@@ -1747,6 +1747,37 @@ paths:
       operationId: update-company-detail
     parameters:
       - $ref: '#/components/parameters/companyId'
+  '/companies/{companyId}/contacts':
+    get:
+      summary: Get company contacts
+      description: Returns the active contacts linked to a venue company, ordered by guest ID. Each contact references a guest; resolve the person with the Get guest detail endpoint.
+      tags:
+        - Company
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    guestId:
+                      type: integer
+                      description: Guest ID of the contact. Resolve the person with `GET /guests/{guestId}`.
+                      example: 83920
+                    isPrimaryContact:
+                      type: boolean
+                      description: True when this guest is the company's primary contact.
+                    isBillingContact:
+                      type: boolean
+                      description: True when this guest is the company's billing contact.
+        '404':
+          description: Not Found - Company does not exist
+      operationId: get-company-contacts
+    parameters:
+      - $ref: '#/components/parameters/companyId'
   /discounts:
     post:
       summary: Create discount
