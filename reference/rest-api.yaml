@@ -1709,6 +1709,27 @@ paths:
       operationId: publish-draft-booking-no-payment
       tags:
         - Booking Management
+  /companies:
+    post:
+      summary: Create company
+      description: Creates a venue company profile and optionally links an existing guest as its primary contact. Contact details are managed via guest endpoints.
+      tags:
+        - Company
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: ../models/CompanyCreate.yaml
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: ../models/Company.yaml
+        '404':
+          description: Not Found - Primary contact guest does not exist
+      operationId: create-company
   '/companies/{companyId}':
     get:
       summary: Get company detail

@@ -85,6 +85,7 @@
         "get-booking-costs": "get-booking-costs",
         "create-draft-booking": "create-draft-booking",
         "publish-draft-booking-no-payment": "publish-draft-booking-no-payment",
+        "create-company": "create-company",
         "get-company-detail": "get-company-detail",
         "update-company-detail": "update-company-detail",
         "create-discount": "create-discount",

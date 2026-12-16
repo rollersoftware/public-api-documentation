@@ -1,0 +1,85 @@
+title: CompanyCreate
+type: object
+x-internal: false
+description: Request body for creating a venue company profile. Optionally links an existing guest as the primary contact; contact details are managed via guest endpoints.
+required:
+  - companyName
+  - phone
+properties:
+  companyName:
+    type: string
+    example: Acme Play Pty Ltd
+    description: The company display name.
+    maxLength: 256
+  phone:
+    type: string
+    example: '+61 3 9000 0000'
+    description: The company phone number.
+    maxLength: 32
+  primaryContactId:
+    type:
+      - integer
+      - 'null'
+    example: 32444
+    description: 'Guest ID to link as the primary company contact. `null` leaves the company with no contact.'
+  fax:
+    type:
+      - string
+      - 'null'
+    description: The company fax number.
+    maxLength: 32
+  taxIdentificationNumber:
+    type:
+      - string
+      - 'null'
+    description: The company tax identification number.
+    maxLength: 64
+  registrationNumber:
+    type:
+      - string
+      - 'null'
+    description: The company registration number.
+    maxLength: 16
+  websiteUrl:
+    type:
+      - string
+      - 'null'
+    example: 'https://www.acmeplay.com'
+    description: The company website URL.
+    maxLength: 256
+  address:
+    type:
+      - object
+      - 'null'
+    description: The company postal address.
+    properties:
+      street:
+        type:
+          - string
+          - 'null'
+        description: Street address.
+        maxLength: 512
+      city:
+        type:
+          - string
+          - 'null'
+        description: City or suburb.
+        maxLength: 128
+      state:
+        type:
+          - string
+          - 'null'
+        description: State or region.
+        maxLength: 64
+      postcode:
+        type:
+          - string
+          - 'null'
+        description: Postcode or ZIP code.
+        maxLength: 12
+      country:
+        type:
+          - string
+          - 'null'
+        description: Country.
+        maxLength: 128
