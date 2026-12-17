@@ -82,7 +82,7 @@ Each entry notes the affected API (Reporting API or REST API) and links to the r
 
 ### Deprecated
 
-- `fee` property on product variations returned by [**Get product detail**](https://docs.roller.app/docs/api/rest/operations/get-product-detail) is now always `null`. Product fees are now configured as rules and are no longer returned on the product (REST API).
+- `fee` property on product variations returned by [**Get product detail**](https://docs.roller.app/docs/api/rest/operations/get-product-detail) is now always `null`. For product fees charged on a booking, see `productFees` on [**Get booking costs**](https://docs.roller.app/docs/api/rest/operations/get-booking-costs) (REST API).
 - `pricingRuleId` on [**Get product detail**](https://docs.roller.app/docs/api/rest/operations/get-product-detail) products, replaced by `priceRuleId`. Both are returned with the same value (REST API).
 
 ---
