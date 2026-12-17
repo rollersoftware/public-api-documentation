@@ -48,7 +48,7 @@ properties:
     type:
       - number
       - 'null'
-    description: 'DEPRECATED. Always `null`. Previously carried a per-product booking fee; product fees are now configured as rules and are no longer returned on the product.'
+    description: 'DEPRECATED. Always `null`. For product fees charged on a booking, see `productFees` on Get booking costs.'
     deprecated: true
   groupSize:
     type: integer
