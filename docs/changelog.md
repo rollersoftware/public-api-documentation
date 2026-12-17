@@ -29,7 +29,6 @@ Each entry notes the affected API (Reporting API or REST API) and links to the r
 - [**Create company**](https://docs.roller.app/docs/api/rest/operations/create-company) endpoint (`POST /companies`) to create a venue company profile. `companyName` and `phone` are required. An optional `primaryContactId` links an existing guest in the same venue group as the primary and billing contact (REST API).
 - [**Get company contacts**](https://docs.roller.app/docs/api/rest/operations/get-company-contacts) endpoint (`GET /companies/{companyId}/contacts`) returning the active contacts linked to a company, each with its guest ID and whether the guest is the primary or billing contact (REST API).
 - [**Booking Draft Webhook**](booking-draft-webhook.md) — a new webhook that notifies you when an online checkout's capacity reservation expires before a booking is completed, including the draft booking's items and amount owing (REST API).
-- `calendarId` and `daysOfWeek` properties on `productFee` for each variation returned by [**Get product detail**](https://docs.roller.app/docs/api/rest/operations/get-product-detail), identifying the calendar and days of the week the product fee rule applies on (REST API).
 
 ---
 
@@ -39,8 +38,6 @@ Each entry notes the affected API (Reporting API or REST API) and links to the r
 
 - [**Update staff**](https://docs.roller.app/docs/api/rest/operations/update-staff) clarifies `posPin` handling: omit the field or send `null` to keep the staff member's existing PIN, or send an empty string to remove it (REST API).
 - [**Redeem tickets**](https://docs.roller.app/docs/api/rest/operations/redeem-tickets) no longer returns the `Duplicate custom ticket IDs found` error when a `customTicketId` matches more than one ticket. The earliest-created matching ticket that passes the redemption checks is redeemed instead. If none of the matching tickets can be redeemed, the `409` response returns the reason a ticket failed, such as `Ticket usage exhausted` (REST API).
-- `resourceGuestCounts` property on each item of [**Create a booking**](https://docs.roller.app/docs/api/rest/operations/create-a-booking), setting the number of guests on each resource for products that split guests evenly across resources (e.g. bowling lanes). Requires ROLLER to first enable a setting for your venue (REST API).
-- `entitlementAllocations` property on [**Get booking costs**](https://docs.roller.app/docs/api/rest/operations/get-booking-costs), listing the units covered at no cost by the membership entitlements of the membership codes in the request (REST API).
 - `recognisedServiceCharge`, `deferredServiceCharge`, `recognisedServiceChargeTax`, `deferredServiceChargeTax`, and `serviceChargeRuleId` properties on [**Get revenue entries**](https://docs.roller.app/docs/api/reporting/operations/get-revenue-entries), exposing the service charge and its tax for each entry and the rule that charged it (Reporting API).
  
 ### Fixed
@@ -60,7 +57,6 @@ Each entry notes the affected API (Reporting API or REST API) and links to the r
 
 - Clarified that `transactionFees` on [**Get booking costs**](https://docs.roller.app/docs/api/rest/operations/get-booking-costs) should not include product fees — ROLLER calculates and records product fees itself (REST API).
 - `packageBookingItemId` property on each item returned by [**Get booking detail**](https://docs.roller.app/docs/api/rest/operations/get-booking-detail) and in the [**booking webhook**](booking-webhook.md) payload, identifying the related package booking item when the item belongs to a package (REST API).
-- [**Bulk revenue export request**](https://docs.roller.app/docs/api/reporting/operations/bulk-revenue-export-request) endpoint (`GET /reporting/bulk/revenue-activity`) to request a bulk export of revenue activity; once processed, the data is delivered via a `bulkExport` webhook (Reporting API).
 
 ### Changed
 
@@ -79,7 +75,6 @@ Each entry notes the affected API (Reporting API or REST API) and links to the r
 - **Discounts on the booking webhook** — a new `discounts` flag in the [**booking webhook**](booking-webhook.md) `include` object. When enabled, webhook payloads include the discount codes applied to the booking, in the same shape as [**Get booking detail**](https://docs.roller.app/docs/api/rest/operations/get-booking-detail) (REST API).
 - **Membership discounts identified** — each entry in the `discounts` array on [**Get booking detail**](https://docs.roller.app/docs/api/rest/operations/get-booking-detail) now includes `isMembershipDiscount`, which is `true` when the discount was applied because the booking holder was identified as a member (REST API).
 - `productFee` and `productFees` properties on booking costs, returning the total product fees and the individual product fee rules charged on a booking, on [**Get booking costs**](https://docs.roller.app/docs/api/rest/operations/get-booking-costs), [**Create draft booking**](https://docs.roller.app/docs/api/rest/operations/create-draft-booking), and [**Validate discount codes**](https://docs.roller.app/docs/api/rest/operations/validate-discount-codes) (REST API).
-- `productFee` property on product variations returned by [**Get product detail**](https://docs.roller.app/docs/api/rest/operations/get-product-detail), describing the product fee rule that applies so a checkout can preview the fee (REST API).
 - **Price rules** — [**Get price rules**](https://docs.roller.app/docs/api/rest/operations/get-price-rules) endpoint (`GET /price-rules`) to retrieve the venue's time-based price rules: the tiers a product can be priced at, and the days, times and override dates each tier applies to. Designed so third-party checkouts can display the correct price before a booking is costed (REST API).
 - `priceRuleId` on [**Get product detail**](https://docs.roller.app/docs/api/rest/operations/get-product-detail) products, and a `priceRule` object on each ticket type with the prices it charges for each tier (`time`) or bracket (`quantity`, `earlyBird`, `capacity`) of its price rule. See [**Price rules**](price-rules.md) for how to combine this with **Get price rules** and how each rule type is applied (REST API).
 - [**Get company detail**](https://docs.roller.app/docs/api/rest/operations/get-company-detail) endpoint (`GET /companies/{companyId}`) to retrieve a venue company profile, including its postal address and the guest ID of its primary contact — resolve that contact's details via [**Get guest detail**](https://docs.roller.app/docs/api/rest/operations/get-guest-detail) (REST API).
@@ -87,7 +82,7 @@ Each entry notes the affected API (Reporting API or REST API) and links to the r
 
 ### Deprecated
 
-- `fee` property on product variations returned by [**Get product detail**](https://docs.roller.app/docs/api/rest/operations/get-product-detail) is now always `null`. Product fees are configured as rules; use `productFee` instead (REST API).
+- `fee` property on product variations returned by [**Get product detail**](https://docs.roller.app/docs/api/rest/operations/get-product-detail) is now always `null`. Product fees are now configured as rules and are no longer returned on the product (REST API).
 - `pricingRuleId` on [**Get product detail**](https://docs.roller.app/docs/api/rest/operations/get-product-detail) products, replaced by `priceRuleId`. Both are returned with the same value (REST API).
 
 ---
