@@ -8,6 +8,43 @@ The endpoint at the specified URL will receive a [**webhook message definition**
 
 ---
 
+## Event types
+
+The following are events compatible with the booking draft webhook
+
+Enum | ID | Description
+-|-|-
+`Expired`|`5`|An online checkout's capacity reservation expired before the booking was completed.
+
+Messages for this webhook have a `type` of `BookingDraft` (`10`).
+
+---
+
+## Subscribing
+
+Add `bookingDraft` to the `webhooks` object when you [**create**](https://docs.roller.app/docs/api/rest/operations/create-webhook) or [**update**](https://docs.roller.app/docs/api/rest/operations/update-webhook) a webhook, and subscribe to the `Expired` event:
+
+```json
+{
+    "url": "https://your-url-to-receive-webhook.com/12345",
+    "enabled": true,
+    "authentication": {
+        "apiKey": "CRM Trigger Webhook 002"
+    },
+    "webhooks": {
+        "bookingDraft": {
+            "events": [
+                "Expired"
+            ]
+        }
+    }
+}
+```
+
+This webhook has no optional filters or fields.
+
+---
+
 ## When it's triggered
 
 This webhook fires when an online checkout's [**capacity reservation**](https://docs.roller.app/docs/api/rest/operations/validate-and-reserve-capacity) expires before the booking is completed — that is, the guest held capacity during an online checkout but did not finish paying, and no booking was created.

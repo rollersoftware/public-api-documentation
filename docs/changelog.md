@@ -34,11 +34,14 @@ Each entry notes the affected API (Reporting API or REST API) and links to the r
 
 ## 2026-11
 
+### Added
+
+- `recognisedServiceCharge`, `deferredServiceCharge`, `recognisedServiceChargeTax`, `deferredServiceChargeTax`, and `serviceChargeRuleId` properties on [**Get revenue entries**](https://docs.roller.app/docs/api/reporting/operations/get-revenue-entries), exposing the service charge and its tax for each entry and the rule that charged it (Reporting API).
+
 ### Changed
 
 - [**Update staff**](https://docs.roller.app/docs/api/rest/operations/update-staff) clarifies `posPin` handling: omit the field or send `null` to keep the staff member's existing PIN, or send an empty string to remove it (REST API).
 - [**Redeem tickets**](https://docs.roller.app/docs/api/rest/operations/redeem-tickets) no longer returns the `Duplicate custom ticket IDs found` error when a `customTicketId` matches more than one ticket. The earliest-created matching ticket that passes the redemption checks is redeemed instead. If none of the matching tickets can be redeemed, the `409` response returns the reason a ticket failed, such as `Ticket usage exhausted` (REST API).
-- `recognisedServiceCharge`, `deferredServiceCharge`, `recognisedServiceChargeTax`, `deferredServiceChargeTax`, and `serviceChargeRuleId` properties on [**Get revenue entries**](https://docs.roller.app/docs/api/reporting/operations/get-revenue-entries), exposing the service charge and its tax for each entry and the rule that charged it (Reporting API).
  
 ### Fixed
 
@@ -52,14 +55,11 @@ Each entry notes the affected API (Reporting API or REST API) and links to the r
 
 - [**Update booking payment lock**](https://docs.roller.app/docs/api/rest/operations/update-booking-payment-lock) endpoint (`PUT /bookings/{uniqueId}/payment-lock`) to lock or unlock a booking so no further payments can be taken in POS. Refunds are not blocked (REST API).
 - `productFees` property on [**Get venue detail**](https://docs.roller.app/docs/api/rest/operations/get-venue-detail), listing the product fee rules configured on the venue (`id`, `name`, `description`, `amount`, `percent`, `calculationMethod`, `productIds`). Returned when the venue charges fees (REST API).
-
-### Changed
-
-- Clarified that `transactionFees` on [**Get booking costs**](https://docs.roller.app/docs/api/rest/operations/get-booking-costs) should not include product fees — ROLLER calculates and records product fees itself (REST API).
 - `packageBookingItemId` property on each item returned by [**Get booking detail**](https://docs.roller.app/docs/api/rest/operations/get-booking-detail) and in the [**booking webhook**](booking-webhook.md) payload, identifying the related package booking item when the item belongs to a package (REST API).
 
 ### Changed
 
+- Clarified that `transactionFees` on [**Get booking costs**](https://docs.roller.app/docs/api/rest/operations/get-booking-costs) should not include product fees — ROLLER calculates and records product fees itself (REST API).
 - [**Create payment link**](https://docs.roller.app/docs/api/rest/operations/create-payment-link) (`POST /bookings/{uniqueId}/payments/links`) and [**Cancel payment link**](https://docs.roller.app/docs/api/rest/operations/cancel-payment-link) (`DELETE /bookings/{uniqueId}/payments/links/{paymentLinkId}`) are now listed in the REST API reference. The reference now matches the API: only one of `email` or `phone` is required, the returned `id` and the `paymentLinkId` path parameter are integers, and cancelling a link that is already cancelled returns `200`. Access is still restricted; contact ROLLER support to request it (REST API).
 
 ---
