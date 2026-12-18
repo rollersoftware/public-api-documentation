@@ -23,7 +23,7 @@ properties:
     example: john@smith.com
   posPin:
     type: string
-    description: 'Staff members accessing POS require a PIN, which must be unique to the venue. Either an email address or a POS PIN is required.'
+    description: 'Staff members accessing POS require a PIN, which must be unique to the venue. Either an email address or a POS PIN is required. When updating a staff member, omit this field or send `null` to keep the existing PIN, or send an empty string to remove it.'
     example: '123456'
   externalId:
     type: string

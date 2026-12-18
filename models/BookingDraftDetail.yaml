@@ -1,0 +1,71 @@
+title: BookingDraftDetail
+type: object
+description: Details of an online checkout's draft booking whose capacity reservation expired before a booking was created.
+x-internal: false
+properties:
+  capacityReservationId:
+    type: string
+    format: uuid
+    description: The unique capacity reservation Id that expired before a booking was created
+    example: 67d2ada6-10cc-4177-909d-430f3b2593d4
+  expiryDate:
+    type: string
+    format: date-time
+    description: When the capacity reservation expired (UTC)
+    example: '2024-06-14T05:30:48.1132441Z'
+  bookingUniqueIdentifier:
+    type: string
+    format: uuid
+    description: The unique identifier of the online checkout's draft booking that held the reservation
+    example: ffdae420-a912-4d93-9234-9faca5e6194f
+  checkoutSlug:
+    type:
+      - string
+      - 'null'
+    description: The checkout the draft booking was created in
+  name:
+    type:
+      - string
+      - 'null'
+    description: The draft booking name
+  guestId:
+    type:
+      - integer
+      - 'null'
+    description: The guest the draft booking was created for
+  amountOwing:
+    type:
+      - number
+      - 'null'
+    description: The amount owing on the draft booking
+    example: 23.3
+  items:
+    type: array
+    description: The items in the draft booking
+    items:
+      type: object
+      properties:
+        productId:
+          type: integer
+          description: The Id of the product
+          example: 12345678
+        quantity:
+          type: integer
+          description: Quantity of the item in the draft booking
+          example: 2
+        bookingDate:
+          type: string
+          description: The date the item is valid for (or from)
+          example: '2020-07-31'
+        sessionStartTime:
+          type: string
+          description: Session start time in 24hr format
+          example: '14:30'
+        sessionEndTime:
+          type: string
+          description: Session end time in 24hr format
+          example: '15:30'
+        cost:
+          type: number
+          description: The cost of the item
+          example: 23.3

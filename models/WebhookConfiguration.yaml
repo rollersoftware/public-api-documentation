@@ -179,3 +179,23 @@ properties:
             items:
               enum:
                 - Created
+      bookingDraft:
+        type: object
+        properties:
+          events:
+            type: array
+            description: Receive payloads for specific events
+            items:
+              enum:
+                - Expired
+      company:
+        type: object
+        properties:
+          events:
+            type: array
+            description: Receive payloads for specific events
+            items:
+              enum:
+                - Created
+                - Updated
+                - Deleted

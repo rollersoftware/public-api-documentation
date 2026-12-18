@@ -13,7 +13,7 @@ properties:
     example: '2024-06-14T05:30:48.1597733Z'
     format: date-time
   type:
-    description: "The type of webhook payload\r\n\r\nENUM|ID\r\n-|-\r\n`Booking`|`1`\r\n`Redemption`|`3`\r\n`Customer`|`4`\r\n`BulkExport`|`5`\r\n`SignedWaiver`|`7`\r\n`PaymentLink`|`8`"
+    description: "The type of webhook payload\r\n\r\nENUM|ID\r\n-|-\r\n`Booking`|`1`\r\n`Redemption`|`3`\r\n`Customer`|`4`\r\n`BulkExport`|`5`\r\n`SignedWaiver`|`7`\r\n`PaymentLink`|`8`\r\n`BookingDraft`|`10`\r\n`Company`|`11`"
     enum:
       - Booking
       - Redemption
@@ -21,13 +21,16 @@ properties:
       - BulkExport
       - SignedWaiver
       - PaymentLink
+      - BookingDraft
+      - Company
   eventType:
-    description: "The type of event\r\n\r\nENUM|ID\r\n-|-\r\n`Created`|`1`\r\n`Updated`|`2`\r\n`Cancelled`|`3`\r\n`Deleted`|`4`"
+    description: "The type of event\r\n\r\nENUM|ID\r\n-|-\r\n`Created`|`1`\r\n`Updated`|`2`\r\n`Cancelled`|`3`\r\n`Deleted`|`4`\r\n`Expired`|`5`"
     enum:
       - Created
       - Updated
       - Cancelled
       - Deleted
+      - Expired
   eventDate:
     type: string
     description: The datetime of the event that triggered the webhook message

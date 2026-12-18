@@ -85,8 +85,11 @@
         "get-booking-costs": "get-booking-costs",
         "create-draft-booking": "create-draft-booking",
         "publish-draft-booking-no-payment": "publish-draft-booking-no-payment",
+        "create-company": "create-company",
         "get-company-detail": "get-company-detail",
         "update-company-detail": "update-company-detail",
+        "get-company-contacts": "get-company-contacts",
+        "link-company-contact": "link-company-contact",
         "create-discount": "create-discount",
         "get-discount": "get-discount",
         "update-discount": "update-discount",
@@ -125,7 +128,8 @@
         "send-invitation": "send-invitation",
         "lock-staff": "lock-staff",
         "unlock-staff": "unlock-staff",
-        "get-segments": "get-segments"
+        "get-segments": "get-segments",
+        "update-booking-payment-lock": "update-booking-payment-lock"
       }
     },
     {
@@ -353,6 +357,18 @@
           "title": "BulkDataExportCompleted",
           "uri": "/models/BulkDataExportCompleted.yaml",
           "slug": "bulk-data-export-completed"
+        },
+        {
+          "type": "item",
+          "title": "BookingDraftDetail",
+          "uri": "/models/BookingDraftDetail.yaml",
+          "slug": "booking-draft-detail"
+        },
+        {
+          "type": "item",
+          "title": "WebhookCompany",
+          "uri": "/models/WebhookCompany.yaml",
+          "slug": "webhook-company"
         }
       ]
     },
@@ -365,6 +381,12 @@
           "title": "Booking Webhook",
           "uri": "/docs/booking-webhook.md",
           "slug": "booking-webhook"
+        },
+        {
+          "type": "item",
+          "title": "Booking Draft Webhook",
+          "uri": "/docs/booking-draft-webhook.md",
+          "slug": "booking-draft-webhook"
         },
         {
           "type": "item",
@@ -395,6 +417,12 @@
           "title": "Payment Link Webhook",
           "uri": "/docs/payment-link-webhook.md",
           "slug": "payment-link-webhook"
+        },
+        {
+          "type": "item",
+          "title": "Company Webhook",
+          "uri": "/docs/company-webhook.md",
+          "slug": "company-webhook"
         }
       ]
     },

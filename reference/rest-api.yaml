@@ -1343,7 +1343,7 @@ paths:
                       description: Credit card fees associated with the payment
                     transactionFees:
                       type: number
-                      description: Transaction or product fees associated with the payment (do not include credit card fees)
+                      description: Transaction fees associated with the payment. Do not include credit card fees or product fees — ROLLER calculates and records product fees itself.
                 discounts:
                   type: array
                   items:
@@ -1663,6 +1663,33 @@ paths:
       operationId: publish-draft-booking-no-payment
       tags:
         - Booking Management
+  /companies:
+    post:
+      summary: Create company
+      description: 'Creates a venue company profile for the caller''s venue. The body has no venue id. `companyName` and `phone` are required. When `primaryContactId` is set, that existing guest is linked as the primary and billing contact. A guest outside the venue group is rejected before the company is created. There is no email field. Contact details are managed via guest endpoints.'
+      tags:
+        - Company
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: ../models/CompanyCreate.yaml
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: ../models/Company.yaml
+        '400':
+          description: Bad Request - companyName or phone is missing or invalid
+        '403':
+          description: Forbidden - Primary contact guest is not in this venue's venue group
+        '404':
+          description: Not Found - Primary contact guest does not exist
+        '409':
+          description: Conflict - The company could not be created, or the company was created but the primary contact could not be linked
+      operationId: create-company
   '/companies/{companyId}':
     get:
       summary: Get company detail
@@ -1701,6 +1728,94 @@ paths:
       operationId: update-company-detail
     parameters:
       - $ref: '#/components/parameters/companyId'
+  '/companies/{companyId}/contacts':
+    get:
+      summary: Get company contacts
+      description: Returns the active contacts linked to a venue company, ordered by guest ID. Each contact references a guest; resolve the person with the Get guest detail endpoint.
+      tags:
+        - Company
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    guestId:
+                      type: integer
+                      description: Guest ID of the contact. Resolve the person with `GET /guests/{guestId}`.
+                      example: 83920
+                    isPrimaryContact:
+                      type: boolean
+                      description: True when this guest is the company's primary contact.
+                    isBillingContact:
+                      type: boolean
+                      description: True when this guest is the company's billing contact.
+        '404':
+          description: Not Found - Company does not exist
+      operationId: get-company-contacts
+    parameters:
+      - $ref: '#/components/parameters/companyId'
+  '/companies/{companyId}/contacts/{guestId}':
+    put:
+      summary: Link company contact
+      description: 'Links an existing guest to a venue company. There is no request body. The first active contact is primary and billing. A later contact is primary only when no active contact is already primary, and billing only when no active contact is already billing. An active link returns the stored flags and does not insert another row. A soft-deleted link is activated again. A guest at another venue in the same venue group can be linked. A guest outside that group is rejected and no row is written.'
+      tags:
+        - Company
+      responses:
+        '200':
+          description: OK - Guest was already an active contact of the company
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  companyId:
+                    type: integer
+                    example: 4821
+                    description: The venue-scoped company identifier.
+                  guestId:
+                    type: integer
+                    example: 32444
+                    description: 'Guest ID of the linked contact. Resolve contact details via [**Get guest detail**](https://docs.roller.app/docs/api/rest/operations/get-guest-detail).'
+                  isPrimaryContact:
+                    type: boolean
+                    description: Whether this guest is the company's primary contact.
+                  isBillingContact:
+                    type: boolean
+                    description: Whether this guest is the company's billing contact.
+        '201':
+          description: Created - Guest was newly linked, or a soft-deleted link was activated again
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  companyId:
+                    type: integer
+                    example: 4821
+                    description: The venue-scoped company identifier.
+                  guestId:
+                    type: integer
+                    example: 32444
+                    description: 'Guest ID of the linked contact. Resolve contact details via [**Get guest detail**](https://docs.roller.app/docs/api/rest/operations/get-guest-detail).'
+                  isPrimaryContact:
+                    type: boolean
+                    description: Whether this guest is the company's primary contact.
+                  isBillingContact:
+                    type: boolean
+                    description: Whether this guest is the company's billing contact.
+        '403':
+          description: Forbidden - Guest is outside the company's venue group
+        '404':
+          description: Not Found - Company or guest does not exist
+      operationId: link-company-contact
+    parameters:
+      - $ref: '#/components/parameters/companyId'
+      - $ref: '#/components/parameters/guestId'
   /discounts:
     post:
       summary: Create discount
@@ -2204,6 +2319,34 @@ paths:
       operationId: get-booking-detail
       tags:
         - Booking Information
+    parameters:
+      - $ref: '#/components/parameters/uniqueId'
+  '/bookings/{uniqueId}/payment-lock':
+    put:
+      summary: Update booking payment lock
+      description: 'Locks or unlocks a booking so no further payments can be taken in POS. Refunds are not blocked.'
+      operationId: update-booking-payment-lock
+      x-stoplight:
+        id: 9rk2m4xvphl3t
+      tags:
+        - Booking Management
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - isPaymentLocked
+              properties:
+                isPaymentLocked:
+                  type: boolean
+                  description: 'When `true` the booking is locked and no further payments can be taken in POS. When `false` the booking is unlocked.'
+                  example: true
+      responses:
+        '200':
+          description: Success
+        '404':
+          description: Booking not found
     parameters:
       - $ref: '#/components/parameters/uniqueId'
   '/bookings/{uniqueId}/cancel':
@@ -3235,6 +3378,53 @@ paths:
                           type: string
                         taxPercent:
                           type: string
+                  productFees:
+                    type: array
+                    description: 'Product fee rules configured on the venue. Null when the venue does not charge fees. Join a booking''s `productFees[].productFeeId` to `id` here.'
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          description: Identifier of the product fee rule
+                          example: 42
+                        name:
+                          type: string
+                          description: Name of the product fee rule
+                          example: Booking fee
+                        description:
+                          type: string
+                          description: Description of the product fee rule
+                          example: Applied to online bookings
+                        amount:
+                          type:
+                            - number
+                            - 'null'
+                          description: Flat fee in the venue's currency. Null for percentage rules.
+                          example: 1.5
+                        percent:
+                          type:
+                            - number
+                            - 'null'
+                          description: Percentage of the item's post-discount cost as a whole number, e.g. 15 for 15%. Null for flat rules.
+                          example: 15
+                        calculationMethod:
+                          type:
+                            - string
+                            - 'null'
+                          enum:
+                            - PerLineItem
+                            - PerQuantity
+                          description: 'How a flat fee is charged: `PerLineItem` (once per product line) or `PerQuantity` (multiplied by quantity). Null for percentage rules.'
+                          example: PerLineItem
+                        productIds:
+                          type: array
+                          description: The parent products that trigger this fee, including those reached through a reporting category. Every variation of a listed product triggers it.
+                          items:
+                            type: integer
+                          example:
+                            - 153444
+                            - 153445
                   venueGroups:
                     type: array
                     description: List of venue groups (i.e. tags) defined within HQ venues that group together controlled venues
